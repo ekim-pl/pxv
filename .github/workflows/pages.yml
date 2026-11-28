@@ -26,6 +26,22 @@ jobs:
           cp site/style.css assets/logo.svg "$RUNNER_TEMP/pxv-pages/"
           node -e 'const fs = require("node:fs"); const repo = process.env.GITHUB_REPOSITORY; if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) throw Error("Invalid repository name"); fs.writeFileSync(process.env.RUNNER_TEMP + "/pxv-pages/index.html", fs.readFileSync("site/index.html", "utf8").replaceAll("__REPO__", `https://github.com/${repo}`));'
           pnpm pxv guides rebuild --html-only --output-dir "$RUNNER_TEMP/pxv-pages/guides"
+      - name: Add the project’s Google Analytics tag to published pages
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import os
+          folder = Path(os.environ["RUNNER_TEMP"]) / "pxv-pages"
+          tag = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-V8T41D6M27"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-V8T41D6M27');</script>"""
+          pages = sorted(folder.rglob("*.html"))
+          assert pages, "No HTML pages to publish"
+          for page in pages:
+              html = page.read_text(encoding="utf-8")
+              assert "</head>" in html, page
+              if 'http-equiv="Content-Security-Policy"' in html:
+                  html = html.replace("default-src 'none';", "default-src 'none'; script-src 'sha256-0w4V75Yea9sqiKictsyQXv+YjXV9ZgkKcztN4EQJImg=' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;", 1)
+              page.write_text(html.replace("</head>", tag + "</head>", 1), encoding="utf-8")
+          PYTHON
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: ${{ runner.temp }}/pxv-pages
