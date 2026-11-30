@@ -1,5 +1,7 @@
 # pxv
 
+![pxv — Pixel provisioning toolkit, with the ekiM logo](assets/pxv-readme-poster.png)
+
 [![Validation](https://github.com/ekim-pl/pxv/actions/workflows/validate.yml/badge.svg)](https://github.com/ekim-pl/pxv/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js: 24.22.0](https://img.shields.io/badge/node-24.22.0-339933?logo=node.js&logoColor=white)](package.json)
