@@ -1,0 +1,13 @@
+/* The hint remains visible if the widget or its translator cannot load. */
+.gtranslate_wrapper { line-height: 0; }
+.gtranslate_wrapper:empty, .gtranslate_wrapper.unavailable, .gtranslate_wrapper:not(:empty):not(.unavailable) + .translation-help { display: none; }
+.translation-help { color: var(--muted, #576b6b); font-size: .8rem; }
+.gtranslate_wrapper .gglobe { opacity: 1; }
+.gtranslate_wrapper .gglobe:focus-visible, .gtranslate_wrapper .gsatelite:focus-visible { outline: 3px solid var(--focus, var(--accent, #408b6b)); outline-offset: 4px; border-radius: 50%; }
+.gtranslate_wrapper .gsatelite { background: var(--panel, #fff); border-radius: 50%; box-shadow: 0 0 0 3px var(--bg, transparent); }
+.gtranslate_wrapper .gsatelites { position: absolute; top: 0; left: 0; }
+@media (max-width: 760px) {
+  .gtranslate_wrapper .gglobe { position: relative; }
+  .gtranslate_wrapper .gglobe::before { content: ""; position: absolute; inset: -6px; }
+  .gtranslate_wrapper .gsatelite.gt-current-lang img { transform: none; box-shadow: 0 0 0 2px var(--accent, #408b6b); }
+}

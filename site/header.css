@@ -1,0 +1,41 @@
+.header.wrap {
+  height: auto;
+  min-height: 88px;
+  padding-block: 12px;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.header-controls,
+.translation-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+
+.header-controls nav { flex-wrap: wrap; }
+
+.translation-control {
+  --panel: var(--paper, #fff);
+  --bg: transparent;
+}
+
+.translation-help { font: .8rem/1.4 system-ui, sans-serif; }
+.guide-translation { margin-bottom: 1rem; }
+
+@media (max-width: 560px) {
+  .header-controls { gap: .5rem .75rem; }
+}
+
+@media screen {
+  body:has(> .pages-guide) { max-width: none; margin: 0; padding: 0; }
+  .pages-guide { max-width: 850px; margin: 30px auto; padding: 0 20px; }
+  .pages-guide.guide-index { max-width: 900px; margin: 3rem auto; padding: 0 1rem; }
+  .guide-fold .pages-guide { max-width: 90mm; }
+}
+
+@media print {
+  .pages-guide { display: contents; }
+  .guide-translation { display: none; }
+}
