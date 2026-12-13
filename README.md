@@ -29,8 +29,9 @@ The [documentation index](docs/README.md) links the complete audience sections.
 
 ## GitHub Pages
 
-The public landing page and the English and Polish HTML guides are built by
-`.github/workflows/pages.yml` from the checked-out sources. After creating the
+The public landing page and HTML guides are published in English by
+`.github/workflows/pages.yml`. The GTranslate globe translates those pages in the
+browser. After creating the
 GitHub repository, select **Settings → Pages → Build and deployment → GitHub
 Actions**, then run the **GitHub Pages** workflow manually. Check the site's
 visibility before deploying, since a private repository does not necessarily
